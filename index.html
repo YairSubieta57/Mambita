@@ -19,7 +19,6 @@
 @font-face{font-family:"Barlow SC";font-weight:400;font-display:swap;src:url(fonts/barlow-sc-400.woff2) format("woff2")}
 @font-face{font-family:"Barlow SC";font-weight:500;font-display:swap;src:url(fonts/barlow-sc-500.woff2) format("woff2")}
 @font-face{font-family:"Barlow SC";font-weight:600;font-display:swap;src:url(fonts/barlow-sc-600.woff2) format("woff2")}
-@font-face{font-family:"Montserrat";font-weight:700;font-display:swap;src:url(fonts/montserrat-700.woff2) format("woff2")}
 @font-face{font-family:"Mr Dafoe";font-weight:400;font-display:swap;src:url(fonts/mr-dafoe.woff2) format("woff2")}
 @font-face{font-family:"Cinzel";font-weight:400 900;font-display:swap;src:url(fonts/cinzel-var.woff2) format("woff2")}
 @font-face{font-family:"Cinzel Decorative";font-weight:900;font-display:swap;src:url(fonts/cinzel-decorative-900.woff2) format("woff2")}
@@ -270,7 +269,6 @@ const CONFIG = {
   cumpleanero: "Yair",
   fecha: "Viernes 18 de diciembre",
   hora: "Desde las 18:00",       // vacío = no se muestra
-  horaFlyer: "18:00",            // reemplaza "16:00" en el flyer (la fecha ya viene en el flyer: 18.DIC)
   lugar: "Mamba",                // vacío = no se muestra
   whatsapp: "59163908807",                  // tu número con código de país, sin + ni espacios. ej. "59171234567"
   callmebotApiKey: "",           // opcional: avisos automáticos (ver LEEME.md)
@@ -427,12 +425,6 @@ let flyerToken = 0;
 
 function drawBase() {
   ctx.drawImage(base, 0, 0, 720, 1280);
-  // party time over the club's "OPEN 16:00"
-  ctx.save();
-  ctx.font = '700 30px "Montserrat"';
-  ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-  ctx.fillText(CONFIG.horaFlyer, 506, 172);
-  ctx.restore();
 }
 // The flyer sets names in Cinzel, with each word's first letter in Cinzel Decorative.
 const fontFor = (deco, size) => deco ? `900 ${size}px "Cinzel Decorative"` : `700 ${size}px "Cinzel"`;
@@ -489,7 +481,7 @@ async function renderFlyer(name) {
   card.querySelector("img")?.remove();
   cv.hidden = false;
   card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
-  await Promise.all([baseReady, document.fonts.load('700 46px "Cinzel"'), document.fonts.load('900 46px "Cinzel Decorative"'), document.fonts.load('700 30px "Montserrat"')]);
+  await Promise.all([baseReady, document.fonts.load('700 46px "Cinzel"'), document.fonts.load('900 46px "Cinzel Decorative"')]);
   cv.setAttribute("aria-label", `Invitación a la previa Mamba para ${name}`);
   if (reduce) { drawBase(); drawName(name, name.length); return finishFlyer(name); }
   drawBase();

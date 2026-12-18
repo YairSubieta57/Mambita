@@ -7,7 +7,7 @@ Web para confirmar asistencia y recibir la invitación personalizada.
 Todo se cambia al inicio del `<script>` en `index.html`, en el bloque `CONFIG`:
 
 - `fecha`, `hora`, `lugar`: lo que se muestra en la primera pantalla (si `hora` o `lugar` están vacíos, no se muestran).
-- `horaFlyer`: la hora que aparece en el flyer (reemplaza "OPEN 16:00"). La fecha (18.DIC) ya viene en el flyer.
+- El flyer se usa tal cual (VIE 18.DIC, OPEN 16:00); solo se le escribe el nombre. La hora de la portada (`hora`) es independiente.
 - `invitados`: la lista de nombres. Quien no esté en la lista puede escribir su propio nombre y también recibe su invitación.
 - El flyer base es `assets/invitacion-base.jpg` (720×1280, recuadro verde sin nombre).
 - `whatsapp`: tu número con código de país, sin `+` ni espacios (ej. `59171234567`).
