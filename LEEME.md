@@ -7,8 +7,9 @@ Web para confirmar asistencia y recibir la invitación personalizada.
 Todo se cambia al inicio del `<script>` en `index.html`, en el bloque `CONFIG`:
 
 - `fecha`, `hora`, `lugar`: lo que se muestra en la primera pantalla (si `hora` o `lugar` están vacíos, no se muestran).
-- `fechaFlyer`: la fecha que aparece en el flyer (reemplaza "27.NOV").
-- `invitados`: la lista de nombres.
+- `horaFlyer`: la hora que aparece en el flyer (reemplaza "OPEN 16:00"). La fecha (18.DIC) ya viene en el flyer.
+- `invitados`: la lista de nombres. Quien no esté en la lista puede escribir su propio nombre y también recibe su invitación.
+- El flyer base es `assets/invitacion-base.jpg` (720×1280, recuadro verde sin nombre).
 - `whatsapp`: tu número con código de país, sin `+` ni espacios (ej. `59171234567`).
 - `callmebotApiKey`: opcional, para avisos automáticos (abajo).
 

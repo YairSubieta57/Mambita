@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Previa Mamba · Cumple de Yair</title>
 <meta name="description" content="Confirma si vienes a la previa del cumple de Yair y recibe tu invitación.">
-<meta name="theme-color" content="#2a1648">
+<meta name="theme-color" content="#002f59">
 <meta property="og:title" content="Previa Mamba · Cumple de Yair">
 <meta property="og:description" content="Viernes 18 de diciembre, desde las 18:00 en Mamba. Confirma y recibe tu invitación.">
 <meta property="og:image" content="assets/invitacion-base.jpg">
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/archivo-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-sc-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cinzel-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/invitacion-base.jpg" as="image">
 <style>
 @font-face{font-family:"Archivo";font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-italic.woff2) format("woff2")}
@@ -20,16 +21,17 @@
 @font-face{font-family:"Barlow SC";font-weight:600;font-display:swap;src:url(fonts/barlow-sc-600.woff2) format("woff2")}
 @font-face{font-family:"Montserrat";font-weight:700;font-display:swap;src:url(fonts/montserrat-700.woff2) format("woff2")}
 @font-face{font-family:"Mr Dafoe";font-weight:400;font-display:swap;src:url(fonts/mr-dafoe.woff2) format("woff2")}
+@font-face{font-family:"Cinzel";font-weight:400 900;font-display:swap;src:url(fonts/cinzel-var.woff2) format("woff2")}
+@font-face{font-family:"Cinzel Decorative";font-weight:900;font-display:swap;src:url(fonts/cinzel-decorative-900.woff2) format("woff2")}
 
 :root{
-  --ink:#1c1033;          /* deep water violet */
-  --dusk:#3a2266;
-  --lilac:#b9a3ee;
-  --peach:#ffc6a8;
-  --rose:#f39ac0;
+  --ink:#04193a;          /* Whoville night navy */
+  --dusk:#003362;
+  --grinch:#3cf23d;       /* neon green of WHOVILLE */
+  --peach:#f7e6b5;        /* fur cream */
+  --rose:#ff3b2f;         /* Santa-suit red */
   --paper:#fff;
-  --soft:#efe6ff;         /* secondary text, tinted from the sky */
-  --muted:#d4c5f3;
+  --soft:#e2ebfb;         /* secondary text, tinted from the sky */
   --ease:cubic-bezier(.16,1,.3,1);
   --pad:max(22px, env(safe-area-inset-left));
   --display:"Archivo", "Arial Black", sans-serif;
@@ -49,7 +51,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--dusk)}
 .bg img{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;object-position:50% 40%;filter:blur(clamp(16px,2.6vw,44px)) saturate(1.25) brightness(.82);transform:scale(1.04);transition:transform 1.6s var(--ease),filter 1.6s var(--ease)}
 .bg::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(180deg,rgba(28,16,51,.30) 0%,rgba(28,16,51,.05) 30%,rgba(28,16,51,.45) 62%,rgba(20,10,40,.94) 100%)}
+  linear-gradient(180deg,rgba(4,25,58,.30) 0%,rgba(4,25,58,.05) 30%,rgba(4,25,58,.45) 62%,rgba(2,14,34,.94) 100%)}
 body[data-step="invite"] .bg img,body[data-step="bye"] .bg img{filter:blur(26px) saturate(1.3) brightness(.55);transform:scale(1.12)}
 
 /* ——— screens ——— */
@@ -76,7 +78,7 @@ body[data-step="invite"] .bg img,body[data-step="bye"] .bg img{filter:blur(26px)
   font-size:clamp(58px,19vw,92px);text-transform:uppercase}
 .title span{display:block}
 .title .sm{font-size:.62em;letter-spacing:-.02em}
-.script{font-family:var(--script);font-weight:400;font-size:clamp(46px,14vw,64px);line-height:1;color:var(--paper);
+.script{font-family:var(--script);font-weight:400;font-size:clamp(46px,14vw,64px);line-height:1;color:var(--grinch);text-shadow:0 2px 14px rgba(0,0,0,.35);
   transform:rotate(-7deg);margin:-.18em 0 .1em}
 .when{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:22px auto 0;font-size:19px;font-weight:500;color:var(--soft)}
 .when b{color:var(--paper);font-weight:600}
@@ -108,11 +110,11 @@ body[data-step="invite"] .bg img,body[data-step="bye"] .bg img{filter:blur(26px)
 .search .i{position:absolute;left:20px;top:50%;transform:translateY(-50%);color:var(--ink);opacity:.55;pointer-events:none}
 .search input{width:100%;height:60px;border:0;border-radius:999px;background:var(--paper);color:var(--ink);
   font:500 20px/1 var(--body);padding:0 22px 0 52px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
-.search input::placeholder{color:#6e5c92}
+.search input::placeholder{color:#55688a}
 .search input:focus{outline:none;box-shadow:0 0 0 3px var(--peach),0 10px 30px -10px rgba(0,0,0,.6)}
 .names{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:18px 0 130px}
 .names button{min-height:48px;padding:0 18px;border-radius:999px;font-size:18px;font-weight:500;color:var(--paper);
-  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);background:rgba(28,16,51,.22);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);background:rgba(4,25,58,.25);
   transition:background-color .2s,color .2s,box-shadow .2s,transform .3s var(--ease)}
 .names button:hover{box-shadow:inset 0 0 0 1.5px var(--paper)}
 .names button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 8px 22px -8px rgba(0,0,0,.6);transform:scale(1.04)}
@@ -120,7 +122,7 @@ body[data-step="invite"] .bg img,body[data-step="bye"] .bg img{filter:blur(26px)
 .names .custom .i{width:18px;height:18px}
 .empty{width:100%;color:var(--soft);font-size:17px;padding:4px 2px}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:28px var(--pad) max(18px,env(safe-area-inset-bottom));
-  background:linear-gradient(180deg,rgba(20,10,40,0),rgba(20,10,40,.85) 40%)}
+  background:linear-gradient(180deg,rgba(2,14,34,0),rgba(2,14,34,.85) 40%)}
 .dock .pill{max-width:416px;margin:0 auto}
 body:not([data-step="name"]) .dock{display:none}
 
@@ -128,7 +130,7 @@ body:not([data-step="name"]) .dock{display:none}
 .invite-head{text-align:center;padding:4px 0 14px}
 .invite-head h1{font-family:var(--display);font-style:italic;font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:clamp(30px,9vw,40px);line-height:.95;letter-spacing:-.025em}
 .invite-head p{color:var(--soft);margin-top:6px;font-size:18px}
-.card{position:relative;width:min(100%,400px);margin:0 auto;aspect-ratio:828/1472;border-radius:22px;overflow:hidden;
+.card{position:relative;width:min(100%,400px);margin:0 auto;aspect-ratio:720/1280;border-radius:22px;overflow:hidden;
   box-shadow:0 30px 60px -20px rgba(0,0,0,.85),0 8px 20px -6px rgba(0,0,0,.5);
   animation:rise 1.1s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(60px) scale(.94) rotate(-2deg)}to{opacity:1;transform:none}}
@@ -216,7 +218,7 @@ h1:focus{outline:none}
   <div class="top"><button class="back" type="button" data-go="rsvp"><svg class="i"><use href="#i-back"/></svg>Volver</button></div>
   <div class="name-head">
     <h1 id="t-name">¿Quién eres?</h1>
-    <p id="nameHint">Toca tu nombre o escríbelo.</p>
+    <p id="nameHint">Toca tu nombre. ¿No estás en la lista? Escríbelo arriba.</p>
   </div>
   <div class="search">
     <label class="sr" for="nameInput">Tu nombre</label>
@@ -233,7 +235,7 @@ h1:focus{outline:none}
     <p id="inviteSub"></p>
   </div>
   <div class="card" id="card">
-    <canvas id="flyer" width="828" height="1472" role="img" aria-label="Tu invitación"></canvas>
+    <canvas id="flyer" width="720" height="1280" role="img" aria-label="Tu invitación"></canvas>
   </div>
   <div class="actions">
     <button class="pill pill-solid wide" id="notifyBtn" type="button" hidden><svg class="i"><use href="#i-chat"/></svg>Avisarle a Yair</button>
@@ -267,9 +269,8 @@ h1:focus{outline:none}
 const CONFIG = {
   cumpleanero: "Yair",
   fecha: "Viernes 18 de diciembre",
-  fechaFlyer: "18.DIC",          // reemplaza "27.NOV" en el flyer
   hora: "Desde las 18:00",       // vacío = no se muestra
-  horaFlyer: "18:00",            // reemplaza "16:00" en el flyer
+  horaFlyer: "18:00",            // reemplaza "16:00" en el flyer (la fecha ya viene en el flyer: 18.DIC)
   lugar: "Mamba",                // vacío = no se muestra
   whatsapp: "59163908807",                  // tu número con código de país, sin + ni espacios. ej. "59171234567"
   callmebotApiKey: "",           // opcional: avisos automáticos (ver LEEME.md)
@@ -344,8 +345,11 @@ let picked = "";
 function prepareNames() {
   const yes = state.answer !== "no";
   $("#t-name").textContent = yes ? "¿Quién eres?" : "¿Quién se raja?";
-  $("#nameHint").textContent = yes ? "Toca tu nombre o escríbelo." : "Dinos quién eres para avisarle a Yair.";
-  input.value = ""; picked = state.name && guests.includes(state.name) ? state.name : "";
+  $("#nameHint").textContent = yes ? "Toca tu nombre. ¿No estás en la lista? Escríbelo arriba." : "Dinos quién eres para avisarle a Yair. Si no estás en la lista, escribe tu nombre.";
+  input.placeholder = "Busca o escribe tu nombre";
+  const own = state.name && !guests.includes(state.name);   // someone who typed their own name before
+  input.value = own ? state.name : "";
+  picked = state.name || "";
   renderNames();
 }
 function renderNames() {
@@ -353,13 +357,21 @@ function renderNames() {
   const matches = guests.filter(n => !q || norm(n).includes(q));
   const exact = guests.some(n => norm(n) === q);
   list.innerHTML = "";
-  matches.forEach(n => list.append(nameChip(n, n)));
   if (q.length >= 2 && !exact) {
+    // not on the list: their own name goes first, and is chosen if nobody on the list matches
     const typed = titleCase(input.value);
-    const li = nameChip(typed, `Soy “${typed}”`, true);
-    list.append(li);
+    if (!matches.length && !guests.includes(picked)) picked = typed;
+    list.append(nameChip(typed, `Soy “${typed}”`, true));
   }
-  if (!matches.length && q.length < 2) list.insertAdjacentHTML("beforeend", `<li class="empty">Sigue escribiendo tu nombre…</li>`);
+  matches.forEach(n => list.append(nameChip(n, n)));
+  if (!q) {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "custom";
+    b.innerHTML = `<svg class="i"><use href="#i-plus"/></svg>No estoy en la lista`;
+    b.addEventListener("click", () => { input.placeholder = "Escribe tu nombre y apellido"; input.focus(); });
+    li.append(b); list.append(li);
+  } else if (!matches.length && q.length < 2) list.insertAdjacentHTML("beforeend", `<li class="empty">Sigue escribiendo tu nombre…</li>`);
   updateGo();
 }
 function nameChip(value, label, custom) {
@@ -409,54 +421,64 @@ const base = new Image();
 base.src = "assets/invitacion-base.jpg";
 const baseReady = new Promise(r => { if (base.complete && base.naturalWidth) r(); else base.onload = r; });
 const cv = $("#flyer"), ctx = cv.getContext("2d");
-const PILL = { x: 159, y: 1223, w: 510, h: 102 };
+const BOX = { x: 124, y: 1004, w: 472, h: 94 };   // name band inside the green card
+const NAME = { cx: 360, base: 1078, size: 46, maxW: 430 };
 let flyerToken = 0;
 
 function drawBase() {
-  ctx.drawImage(base, 0, 0, 828, 1472);
-  // date to match the real party
+  ctx.drawImage(base, 0, 0, 720, 1280);
+  // party time over the club's "OPEN 16:00"
   ctx.save();
-  ctx.font = '700 31px "Montserrat"';
-  ctx.fillStyle = "#fff"; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
-  ctx.shadowColor = "rgba(60,20,80,.25)"; ctx.shadowBlur = 6;
-  if ("letterSpacing" in ctx) ctx.letterSpacing = "0.5px";
-  ctx.fillText(CONFIG.fechaFlyer, 702, 334);
-  ctx.textAlign = "left";
-  ctx.fillText(CONFIG.horaFlyer, 165, 333);
+  ctx.font = '700 30px "Montserrat"';
+  ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.fillText(CONFIG.horaFlyer, 506, 172);
   ctx.restore();
 }
-function nameFont(name) {
-  let size = 60;
-  ctx.font = `500 ${size}px "Barlow SC"`;
-  while (ctx.measureText(name).width > 440 && size > 34) { size -= 2; ctx.font = `500 ${size}px "Barlow SC"`; }
-  return ctx.font;
+// The flyer sets names in Cinzel, with each word's first letter in Cinzel Decorative.
+const fontFor = (deco, size) => deco ? `900 ${size}px "Cinzel Decorative"` : `700 ${size}px "Cinzel"`;
+function nameRuns(name) {
+  const up = name.toUpperCase(), runs = [];
+  [...up].forEach((ch, i, a) => {
+    const deco = /\p{L}/u.test(ch) && (i === 0 || a[i - 1] === " ");
+    const last = runs[runs.length - 1];
+    if (last && last.deco === deco) last.text += ch; else runs.push({ text: ch, deco });
+  });
+  return runs;
+}
+function runsWidth(runs, size) {
+  return runs.reduce((w, r) => { ctx.font = fontFor(r.deco, size); return w + ctx.measureText(r.text).width; }, 0);
 }
 function drawName(name, chars, caret) {
-  const font = nameFont(name);
+  const runs = nameRuns(name);
+  let size = NAME.size;
+  while (runsWidth(runs, size) > NAME.maxW && size > 26) size -= 2;
   ctx.save();
-  ctx.font = font; ctx.fillStyle = "#0d0a12"; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
-  const full = ctx.measureText(name).width;
-  const x0 = 414 - full / 2;
-  const part = name.slice(0, chars);
-  ctx.fillText(part, x0, 1291);
+  let x = NAME.cx - runsWidth(runs, size) / 2, left = chars;
+  ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+  ctx.fillStyle = "#f4e6bd";
+  ctx.shadowColor = "rgba(0,40,10,.55)"; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
+  for (const r of runs) {
+    if (left <= 0) break;
+    const part = [...r.text].slice(0, left).join("");
+    left -= [...r.text].length;
+    ctx.font = fontFor(r.deco, size);
+    ctx.fillText(part, x, NAME.base);
+    x += ctx.measureText(part).width;
+  }
   if (caret) {
-    const w = ctx.measureText(part).width;
-    ctx.fillStyle = "#e97aa9";
-    ctx.fillRect(x0 + w + 4, 1246, 4, 52);
+    ctx.shadowColor = "transparent";
+    ctx.fillStyle = "#ff3b2f";
+    ctx.fillRect(x + 4, NAME.base - size * .78, 4, size * .9);
   }
   ctx.restore();
 }
-function pillPath() {
-  const { x, y, w, h } = PILL, r = h / 2;
-  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
-}
 function drawShine(t) {
-  ctx.save(); pillPath(); ctx.clip();
-  const cx = PILL.x - 160 + (PILL.w + 320) * t;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(BOX.x, BOX.y, BOX.w, BOX.h); ctx.clip();
+  const cx = BOX.x - 160 + (BOX.w + 320) * t;
   const g = ctx.createLinearGradient(cx - 90, 0, cx + 90, 0);
-  g.addColorStop(0, "rgba(255,190,220,0)"); g.addColorStop(.5, "rgba(255,170,210,.45)"); g.addColorStop(1, "rgba(255,190,220,0)");
-  ctx.fillStyle = g; ctx.fillRect(PILL.x, PILL.y, PILL.w, PILL.h);
+  g.addColorStop(0, "rgba(255,245,210,0)"); g.addColorStop(.5, "rgba(255,245,210,.35)"); g.addColorStop(1, "rgba(255,245,210,0)");
+  ctx.fillStyle = g; ctx.fillRect(BOX.x, BOX.y, BOX.w, BOX.h);
   ctx.restore();
 }
 async function renderFlyer(name) {
@@ -467,7 +489,7 @@ async function renderFlyer(name) {
   card.querySelector("img")?.remove();
   cv.hidden = false;
   card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
-  await Promise.all([baseReady, document.fonts.load('500 60px "Barlow SC"'), document.fonts.load('700 31px "Montserrat"')]);
+  await Promise.all([baseReady, document.fonts.load('700 46px "Cinzel"'), document.fonts.load('900 46px "Cinzel Decorative"'), document.fonts.load('700 30px "Montserrat"')]);
   cv.setAttribute("aria-label", `Invitación a la previa Mamba para ${name}`);
   if (reduce) { drawBase(); drawName(name, name.length); return finishFlyer(name); }
   drawBase();
